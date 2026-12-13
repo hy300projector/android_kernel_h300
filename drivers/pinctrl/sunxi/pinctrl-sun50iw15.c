@@ -870,6 +870,7 @@ static const struct sunxi_pinctrl_desc sun50iw15_pinctrl_data = {
 	.pin_base	= 0,
 	.irq_banks	= ARRAY_SIZE(sun50iw15_irq_bank_map),
 	.irq_bank_map	= sun50iw15_irq_bank_map,
+	.use_sun50iw15_reg_layout = true,
 };
 
 static int sun50iw15_pinctrl_probe(struct platform_device *pdev)
