@@ -760,9 +760,10 @@ static void osd_frame_signal(struct vs_osd_ctx *ctx, struct vs_osd_frame *frame)
 	if (!frame)
 		return;
 
-	spin_lock_irqsave(&ctx->lock, flags);
 	if (frame->fence)
-		dma_fence_signal_locked(frame->fence);
+		dma_fence_signal(frame->fence);
+
+	spin_lock_irqsave(&ctx->lock, flags);
 	list_add_tail(&frame->link, &ctx->frame_list);
 	spin_unlock_irqrestore(&ctx->lock, flags);
 
