@@ -12,6 +12,7 @@
 #include <linux/clk-provider.h>
 #include <linux/io.h>
 #include <linux/platform_device.h>
+#include <linux/property.h>
 
 #include "ccu_common.h"
 #include "ccu_div.h"
@@ -1167,11 +1168,17 @@ static struct ccu_gate clk89 = {
 		.hw.init = CLK_HW_INIT_PARENTS_DATA("uart1-bus", p89, &ccu_gate_ops, 0x8),
 	},
 };
+static struct clk_init_data uart0_bus_init = {
+	.name = "uart0-bus",
+	.ops = &ccu_gate_ops,
+	.parent_data = p90,
+	.num_parents = ARRAY_SIZE(p90),
+};
 static struct ccu_gate clk90 = {
 	.enable	= 0x1,
 	.common	= {
 		.reg	= 0x90c,
-		.hw.init = CLK_HW_INIT_PARENTS_DATA("uart0-bus", p90, &ccu_gate_ops, 0x8),
+		.hw.init = &uart0_bus_init,
 	},
 };
 static struct ccu_gate clk91 = {
@@ -2037,6 +2044,11 @@ static int sun50iw15_ccu_probe(struct platform_device *pdev)
 		val |= BIT(31) | BIT(30) | BIT(29);
 		writel(val, reg + sun50iw15_pll_regs[i]);
 	}
+
+	/* The firmware can use UART0 without a Linux serial clock reference. */
+	uart0_bus_init.flags = CLK_IGNORE_UNUSED;
+	if (device_property_read_bool(&pdev->dev, "allwinner,firmware-uses-uart0"))
+		uart0_bus_init.flags |= CLK_IS_CRITICAL;
 
 	return devm_sunxi_ccu_probe(&pdev->dev, reg, &sun50iw15_ccu_desc);
 }
