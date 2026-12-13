@@ -35,10 +35,12 @@
 #define SUNXI_PIN_NAME_MAX_LEN	5
 
 #define BANK_MEM_SIZE		0x24
+#define SUN50IW15_BANK_MEM_SIZE	0x30
 #define MUX_REGS_OFFSET		0x0
 #define DATA_REGS_OFFSET	0x10
 #define DLEVEL_REGS_OFFSET	0x14
 #define PULL_REGS_OFFSET	0x1c
+#define SUN50IW15_PULL_REGS_OFFSET	0x24
 
 #define PINS_PER_BANK		32
 #define MUX_PINS_PER_REG	8
@@ -47,8 +49,8 @@
 #define DATA_PINS_PER_REG	32
 #define DATA_PINS_BITS		1
 #define DATA_PINS_MASK		0x01
-#define DLEVEL_PINS_PER_REG	16
 #define DLEVEL_PINS_BITS	2
+#define SUN50IW15_DLEVEL_PINS_BITS	4
 #define DLEVEL_PINS_MASK	0x03
 #define PULL_PINS_PER_REG	16
 #define PULL_PINS_BITS		2
@@ -135,6 +137,7 @@ struct sunxi_pinctrl_desc {
 	const unsigned int		*irq_bank_map;
 	bool				irq_read_needs_mux;
 	bool				disable_strict_mode;
+	bool				use_sun50iw15_reg_layout;
 	enum sunxi_desc_bias_voltage	io_bias_cfg_variant;
 };
 
@@ -215,27 +218,24 @@ struct sunxi_pinctrl {
 		.irqnum = _irq,					\
 	}
 
-/*
- * The sunXi PIO registers are organized as is:
- * 0x00 - 0x0c	Muxing values.
- *		8 pins per register, each pin having a 4bits value
- * 0x10		Pin values
- *		32 bits per register, each pin corresponding to one bit
- * 0x14 - 0x18	Drive level
- *		16 pins per register, each pin having a 2bits value
- * 0x1c - 0x20	Pull-Up values
- *		16 pins per register, each pin having a 2bits value
- *
- * This is for the first bank. Each bank will have the same layout,
- * with an offset being a multiple of 0x24.
- *
- * The following functions calculate from the pin number the register
- * and the bit offset that we should access.
- */
-static inline u32 sunxi_mux_reg(u16 pin)
+/* Mux and data retain their field sizes across both register layouts. */
+static inline u32 sunxi_bank_offset(const struct sunxi_pinctrl *pctl, u16 pin)
 {
-	u8 bank = pin / PINS_PER_BANK;
-	u32 offset = bank * BANK_MEM_SIZE;
+	u32 bank_size = pctl->desc->use_sun50iw15_reg_layout ?
+			SUN50IW15_BANK_MEM_SIZE : BANK_MEM_SIZE;
+
+	return pin / PINS_PER_BANK * bank_size;
+}
+
+static inline u32 sunxi_dlevel_bits(const struct sunxi_pinctrl *pctl)
+{
+	return pctl->desc->use_sun50iw15_reg_layout ?
+	       SUN50IW15_DLEVEL_PINS_BITS : DLEVEL_PINS_BITS;
+}
+
+static inline u32 sunxi_mux_reg(const struct sunxi_pinctrl *pctl, u16 pin)
+{
+	u32 offset = sunxi_bank_offset(pctl, pin);
 	offset += MUX_REGS_OFFSET;
 	offset += pin % PINS_PER_BANK / MUX_PINS_PER_REG * 0x04;
 	return round_down(offset, 4);
@@ -247,10 +247,9 @@ static inline u32 sunxi_mux_offset(u16 pin)
 	return pin_num * MUX_PINS_BITS;
 }
 
-static inline u32 sunxi_data_reg(u16 pin)
+static inline u32 sunxi_data_reg(const struct sunxi_pinctrl *pctl, u16 pin)
 {
-	u8 bank = pin / PINS_PER_BANK;
-	u32 offset = bank * BANK_MEM_SIZE;
+	u32 offset = sunxi_bank_offset(pctl, pin);
 	offset += DATA_REGS_OFFSET;
 	offset += pin % PINS_PER_BANK / DATA_PINS_PER_REG * 0x04;
 	return round_down(offset, 4);
@@ -262,26 +261,29 @@ static inline u32 sunxi_data_offset(u16 pin)
 	return pin_num * DATA_PINS_BITS;
 }
 
-static inline u32 sunxi_dlevel_reg(u16 pin)
+static inline u32 sunxi_dlevel_reg(const struct sunxi_pinctrl *pctl, u16 pin)
 {
-	u8 bank = pin / PINS_PER_BANK;
-	u32 offset = bank * BANK_MEM_SIZE;
+	u32 offset = sunxi_bank_offset(pctl, pin);
+	u32 pins_per_reg = 32 / sunxi_dlevel_bits(pctl);
+
 	offset += DLEVEL_REGS_OFFSET;
-	offset += pin % PINS_PER_BANK / DLEVEL_PINS_PER_REG * 0x04;
+	offset += pin % PINS_PER_BANK / pins_per_reg * 0x04;
 	return round_down(offset, 4);
 }
 
-static inline u32 sunxi_dlevel_offset(u16 pin)
+static inline u32 sunxi_dlevel_offset(const struct sunxi_pinctrl *pctl, u16 pin)
 {
-	u32 pin_num = pin % DLEVEL_PINS_PER_REG;
-	return pin_num * DLEVEL_PINS_BITS;
+	u32 bits = sunxi_dlevel_bits(pctl);
+
+	return pin % (32 / bits) * bits;
 }
 
-static inline u32 sunxi_pull_reg(u16 pin)
+static inline u32 sunxi_pull_reg(const struct sunxi_pinctrl *pctl, u16 pin)
 {
-	u8 bank = pin / PINS_PER_BANK;
-	u32 offset = bank * BANK_MEM_SIZE;
-	offset += PULL_REGS_OFFSET;
+	u32 offset = sunxi_bank_offset(pctl, pin);
+
+	offset += pctl->desc->use_sun50iw15_reg_layout ?
+		  SUN50IW15_PULL_REGS_OFFSET : PULL_REGS_OFFSET;
 	offset += pin % PINS_PER_BANK / PULL_PINS_PER_REG * 0x04;
 	return round_down(offset, 4);
 }
