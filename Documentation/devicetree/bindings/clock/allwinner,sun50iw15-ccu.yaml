@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: GPL-2.0
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/clock/allwinner,sun50iw15-ccu.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Allwinner H726 Clock Control Unit
+
+maintainers:
+  - Chen-Yu Tsai <wens@csie.org>
+  - Maxime Ripard <mripard@kernel.org>
+
+properties:
+  compatible:
+    const: allwinner,sun50iw15-ccu
+
+  reg:
+    maxItems: 1
+
+  clocks:
+    minItems: 1
+    items:
+      - description: High-frequency oscillator
+      - description: Low-frequency oscillator
+      - description: Internal oscillator
+      - description: RTC internal oscillator
+
+  clock-names:
+    minItems: 1
+    items:
+      - const: hosc
+      - const: losc
+      - const: iosc
+      - const: rtc-iosc
+
+  "#clock-cells":
+    const: 1
+
+  "#reset-cells":
+    const: 1
+
+  allwinner,firmware-uses-uart0:
+    type: boolean
+    description:
+      Resident firmware continues to access UART0 after handing control to the
+      operating system. The UART0 bus clock must stay enabled while that firmware
+      is running.
+
+required:
+  - compatible
+  - reg
+  - clocks
+  - clock-names
+  - "#clock-cells"
+  - "#reset-cells"
+
+additionalProperties: false
