@@ -27,70 +27,70 @@ static const struct clk_parent_data p0[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p1[] = {
-	{ .name = "pll-peri0" },
+	{ .name = "pll-peri0", .index = -1 },
 };
 static const struct clk_parent_data p2[] = {
-	{ .name = "pll-peri0" },
+	{ .name = "pll-peri0", .index = -1 },
 };
 static const struct clk_parent_data p3[] = {
-	{ .name = "pll-peri0" },
+	{ .name = "pll-peri0", .index = -1 },
 };
 static const struct clk_parent_data p10[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p11[] = {
-	{ .name = "pll-peri1" },
+	{ .name = "pll-peri1", .index = -1 },
 };
 static const struct clk_parent_data p12[] = {
-	{ .name = "pll-peri1" },
+	{ .name = "pll-peri1", .index = -1 },
 };
 static const struct clk_parent_data p13[] = {
-	{ .name = "pll-peri1" },
+	{ .name = "pll-peri1", .index = -1 },
 };
 static const struct clk_parent_data p20[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p21[] = {
-	{ .name = "pll-gpu-vco" },
+	{ .name = "pll-gpu-vco", .index = -1 },
 };
 static const struct clk_parent_data p22[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p23[] = {
-	{ .name = "pll-video0" },
+	{ .name = "pll-video0", .index = -1 },
 };
 static const struct clk_parent_data p24[] = {
-	{ .name = "pll-video0" },
+	{ .name = "pll-video0", .index = -1 },
 };
 static const struct clk_parent_data p25[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p26[] = {
-	{ .name = "pll-video1" },
+	{ .name = "pll-video1", .index = -1 },
 };
 static const struct clk_parent_data p27[] = {
-	{ .name = "pll-video1" },
+	{ .name = "pll-video1", .index = -1 },
 };
 static const struct clk_parent_data p28[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p29[] = {
-	{ .name = "pll-ve-vco" },
+	{ .name = "pll-ve-vco", .index = -1 },
 };
 static const struct clk_parent_data p30[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p31[] = {
-	{ .name = "pll-adc-vco" },
+	{ .name = "pll-adc-vco", .index = -1 },
 };
 static const struct clk_parent_data p32[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p33[] = {
-	{ .name = "pll-video2" },
+	{ .name = "pll-video2", .index = -1 },
 };
 static const struct clk_parent_data p34[] = {
-	{ .name = "pll-video2" },
+	{ .name = "pll-video2", .index = -1 },
 };
 static const struct clk_parent_data p35[] = {
 	{ .fw_name = "hosc" },
@@ -118,20 +118,20 @@ static const struct clk_parent_data p40[] = {
 	{ .fw_name = "losc" },
 	{ .fw_name = "iosc" },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 };
 static const struct clk_parent_data p41[] = {
 	{ .fw_name = "hosc" },
 	{ .name = "hdr-clk" },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 	{ .name = "pll-peri0-400m" },
 };
 static const struct clk_parent_data p42[] = {
 	{ .fw_name = "hosc" },
-	{ .name = "pll-video2-3x" },
+	{ .name = "pll-video2-3x", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 	{ .name = "pll-peri0-400m" },
 	{ .name = "hdr-clk" },
 };
@@ -181,8 +181,8 @@ static const struct clk_parent_data p57[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p58[] = {
-	{ .name = "pll-gpu" },
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-gpu", .index = -1 },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
 	{ .name = "pll-peri0-400m" },
 	{ .name = "pll-peri0-300m" },
@@ -194,7 +194,7 @@ static const struct clk_parent_data p59[] = {
 static const struct clk_parent_data p60[] = {
 	{ .fw_name = "hosc" },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 	{ .name = "pll-peri0-400m" },
 };
 static const struct clk_parent_data p61[] = {
@@ -204,10 +204,10 @@ static const struct clk_parent_data p62[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p63[] = {
-	{ .name = "pll-ve" },
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-ve", .index = -1 },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 };
 static const struct clk_parent_data p64[] = {
 	{ .fw_name = "hosc" },
@@ -285,9 +285,9 @@ static const struct clk_parent_data p82[] = {
 };
 static const struct clk_parent_data p83[] = {
 	{ .fw_name = "hosc" },
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri1-800m" },
+	{ .name = "pll-peri1-800m", .index = -1 },
 	{ .name = "pll-peri1-600m" },
 };
 static const struct clk_parent_data p84[] = {
@@ -300,31 +300,31 @@ static const struct clk_parent_data p86[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p87[] = {
-	{ .name = "apb-uart" },
+	{ .name = "apb-uart", .index = -1 },
 };
 static const struct clk_parent_data p88[] = {
-	{ .name = "apb-uart" },
+	{ .name = "apb-uart", .index = -1 },
 };
 static const struct clk_parent_data p89[] = {
-	{ .name = "apb-uart" },
+	{ .name = "apb-uart", .index = -1 },
 };
 static const struct clk_parent_data p90[] = {
-	{ .name = "apb-uart" },
+	{ .name = "apb-uart", .index = -1 },
 };
 static const struct clk_parent_data p91[] = {
-	{ .name = "apb1" },
+	{ .name = "apb1", .index = -1 },
 };
 static const struct clk_parent_data p92[] = {
-	{ .name = "apb1" },
+	{ .name = "apb1", .index = -1 },
 };
 static const struct clk_parent_data p93[] = {
-	{ .name = "apb1" },
+	{ .name = "apb1", .index = -1 },
 };
 static const struct clk_parent_data p94[] = {
-	{ .name = "apb1" },
+	{ .name = "apb1", .index = -1 },
 };
 static const struct clk_parent_data p95[] = {
-	{ .name = "apb1" },
+	{ .name = "apb1", .index = -1 },
 };
 static const struct clk_parent_data p96[] = {
 	{ .fw_name = "hosc" },
@@ -369,8 +369,8 @@ static const struct clk_parent_data p103[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p104[] = {
-	{ .name = "pll-audio-4x" },
-	{ .name = "tvfe1296m" },
+	{ .name = "pll-audio-4x", .index = -1 },
+	{ .name = "tvfe1296m", .index = -1 },
 	{ .name = "pll-peri0-200m" },
 };
 static const struct clk_parent_data p105[] = {
@@ -385,28 +385,28 @@ static const struct clk_parent_data p107[] = {
 static const struct clk_parent_data p108[] = {
 	{ .name = "pll-peri0-400m" },
 	{ .name = "pll-peri0-300m" },
-	{ .name = "pll-audio-4x" },
+	{ .name = "pll-audio-4x", .index = -1 },
 };
 static const struct clk_parent_data p109[] = {
-	{ .name = "pll-audio-4x" },
-	{ .name = "tvfe1296m" },
+	{ .name = "pll-audio-4x", .index = -1 },
+	{ .name = "tvfe1296m", .index = -1 },
 };
 static const struct clk_parent_data p110[] = {
 	{ .name = "pll-peri0-400m" },
 	{ .name = "pll-peri0-300m" },
-	{ .name = "pll-audio-4x" },
+	{ .name = "pll-audio-4x", .index = -1 },
 };
 static const struct clk_parent_data p111[] = {
-	{ .name = "pll-audio-4x" },
-	{ .name = "tvfe1296m" },
+	{ .name = "pll-audio-4x", .index = -1 },
+	{ .name = "tvfe1296m", .index = -1 },
 };
 static const struct clk_parent_data p112[] = {
-	{ .name = "pll-audio-4x" },
-	{ .name = "tvfe1296m" },
+	{ .name = "pll-audio-4x", .index = -1 },
+	{ .name = "tvfe1296m", .index = -1 },
 };
 static const struct clk_parent_data p113[] = {
-	{ .name = "pll-audio-4x" },
-	{ .name = "tvfe1296m" },
+	{ .name = "pll-audio-4x", .index = -1 },
+	{ .name = "tvfe1296m", .index = -1 },
 };
 static const struct clk_parent_data p114[] = {
 	{ .fw_name = "hosc" },
@@ -451,60 +451,60 @@ static const struct clk_parent_data p126[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p127[] = {
-	{ .name = "pll-adc" },
-	{ .name = "pll-video0-1x" },
+	{ .name = "pll-adc", .index = -1 },
+	{ .name = "pll-video0-1x", .index = -1 },
 };
 static const struct clk_parent_data p128[] = {
 	{ .name = "pll-peri0-600m" },
 };
 static const struct clk_parent_data p129[] = {
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-adc" },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-adc", .index = -1 },
 };
 static const struct clk_parent_data p130[] = {
-	{ .name = "pll-peri0-2x" },
-	{ .name = "pll-peri1-2x" },
-	{ .name = "pll-video0-4x" },
+	{ .name = "pll-peri0-2x", .index = -1 },
+	{ .name = "pll-peri1-2x", .index = -1 },
+	{ .name = "pll-video0-4x", .index = -1 },
 };
 static const struct clk_parent_data p131[] = {
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
-	{ .name = "pll-peri1-800m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
+	{ .name = "pll-peri1-800m", .index = -1 },
 	{ .name = "pll-peri1-600m" },
-	{ .name = "pll-peri1-480m" },
+	{ .name = "pll-peri1-480m", .index = -1 },
 };
 static const struct clk_parent_data p132[] = {
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 	{ .name = "pll-peri0-400m" },
 	{ .name = "pll-peri0-150m" },
-	{ .name = "pll-video1-3x" },
-	{ .name = "pll-video2-3x" },
-	{ .name = "pll-peri0-2x" },
+	{ .name = "pll-video1-3x", .index = -1 },
+	{ .name = "pll-video2-3x", .index = -1 },
+	{ .name = "pll-peri0-2x", .index = -1 },
 };
 static const struct clk_parent_data p133[] = {
 	{ .fw_name = "hosc" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-video0-1x" },
-	{ .name = "pll-video1-4x" },
-	{ .name = "pll-video1-3x" },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-video0-1x", .index = -1 },
+	{ .name = "pll-video1-4x", .index = -1 },
+	{ .name = "pll-video1-3x", .index = -1 },
 };
 static const struct clk_parent_data p134[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p135[] = {
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-video0-1x" },
-	{ .name = "pll-adc" },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-video0-1x", .index = -1 },
+	{ .name = "pll-adc", .index = -1 },
 };
 static const struct clk_parent_data p136[] = {
 	{ .name = "pll-peri0-400m" },
-	{ .name = "pll-peri0-480m" },
+	{ .name = "pll-peri0-480m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-video1-4x" },
-	{ .name = "pll-video2-4x" },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-video1-4x", .index = -1 },
+	{ .name = "pll-video2-4x", .index = -1 },
 };
 static const struct clk_parent_data p137[] = {
 	{ .fw_name = "hosc" },
@@ -516,57 +516,57 @@ static const struct clk_parent_data p139[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p141[] = {
-	{ .name = "pll-video1-4x" },
+	{ .name = "pll-video1-4x", .index = -1 },
 	{ .name = "lvds-clk" },
 };
 static const struct clk_parent_data p142[] = {
-	{ .name = "pll-video1-4x" },
+	{ .name = "pll-video1-4x", .index = -1 },
 	{ .name = "lvds-clk" },
 };
 static const struct clk_parent_data p143[] = {
-	{ .name = "pll-peri0-2x" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-peri1-2x" },
+	{ .name = "pll-peri0-2x", .index = -1 },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-peri1-2x", .index = -1 },
 };
 static const struct clk_parent_data p144[] = {
 	{ .fw_name = "hosc" },
 };
 static const struct clk_parent_data p145[] = {
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-video1-4x" },
-	{ .name = "pll-video2-4x" },
+	{ .name = "pll-peri0-480m", .index = -1 },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-video1-4x", .index = -1 },
+	{ .name = "pll-video2-4x", .index = -1 },
 };
 static const struct clk_parent_data p146[] = {
-	{ .name = "pll-peri0-800m" },
+	{ .name = "pll-peri0-800m", .index = -1 },
 	{ .name = "pll-peri0-600m" },
-	{ .name = "pll-peri0-480m" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-adc" },
+	{ .name = "pll-peri0-480m", .index = -1 },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-adc", .index = -1 },
 };
 static const struct clk_parent_data p147[] = {
-	{ .name = "pll-peri0-2x" },
-	{ .name = "pll-video0-4x" },
-	{ .name = "pll-peri1-2x" },
+	{ .name = "pll-peri0-2x", .index = -1 },
+	{ .name = "pll-video0-4x", .index = -1 },
+	{ .name = "pll-peri1-2x", .index = -1 },
 };
 static const struct clk_parent_data p148[] = {
 	{ .name = "pll-peri0-150m" },
 	{ .name = "pll-peri0-400m" },
-	{ .name = "pll-peri0-480m" },
-	{ .name = "pll-video1-4x" },
+	{ .name = "pll-peri0-480m", .index = -1 },
+	{ .name = "pll-video1-4x", .index = -1 },
 };
 static const struct clk_parent_data p149[] = {
 	{ .name = "pll-peri0-200m" },
 	{ .name = "pll-peri0-150m" },
 	{ .name = "pll-peri0-400m" },
-	{ .name = "pll-peri0-480m" },
-	{ .name = "pll-video1-4x" },
+	{ .name = "pll-peri0-480m", .index = -1 },
+	{ .name = "pll-video1-4x", .index = -1 },
 };
 static const struct clk_parent_data p150[] = {
-	{ .name = "pll-video1-4x" },
-	{ .name = "pll-video1-3x" },
+	{ .name = "pll-video1-4x", .index = -1 },
+	{ .name = "pll-video1-3x", .index = -1 },
 };
 static const struct clk_parent_data p151[] = {
 	{ .fw_name = "hosc" },
