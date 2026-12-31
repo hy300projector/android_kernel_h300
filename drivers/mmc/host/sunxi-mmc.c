@@ -1204,7 +1204,7 @@ static const struct sunxi_mmc_cfg sun50i_a100_emmc_cfg = {
 };
 
 static const struct sunxi_mmc_cfg sun50iw15_mmc_cfg = {
-	.idma_des_size_bits = 16,
+	.idma_des_size_bits = 13,
 	.clk_delays = NULL,
 	.can_calibrate = false,
 	.needs_new_timings = true,
